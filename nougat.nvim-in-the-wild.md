@@ -1,1 +1,1 @@
-- [MunifTanjim/dotfiles]( https://github.com/MunifTanjim/dotfiles/blob/ab7c4ed708045b4e446374d74a99e29dde7ac816/private_dot_config/nvim/lua/config/plugins/nougat.lua)
+- [MunifTanjim/dotfiles]( https://github.com/MunifTanjim/dotfiles/blob/3d81d787b5a7a745598e623d6cdbd61fb10cef97/private_dot_config/nvim/lua/plugins/ui/nougat.lua)
