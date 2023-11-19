@@ -29,3 +29,15 @@ local lazy = Item({
   end,
 })
 ```
+
+## [nvim-navic](https://github.com/SmiteshP/nvim-navic)
+
+```lua
+local navic = Item({
+  hidden = function()
+    return not require("nvim-navic").is_available()
+  end,
+  content = function()
+    return require("nvim-navic").get_location()
+  end,
+})
