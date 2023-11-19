@@ -1,17 +1,30 @@
-_ℹ️ These integrations are not optimized for performance. Performance can be improved by adding cache for these._
+_ℹ️ These integrations might not be optimized for performance._
 
 ## [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```lua
 local lazy = Item({
-  hidden = function()
-    return not require("lazy.status").has_updates()
+  hidden = function(item)
+    return item.value == false
   end,
-  content = function()
-    return require("lazy.status").updates()
+  prefix = " ",
+  content = function(item)
+    if item.value == nil then
+      item.value = require("lazy.status").updates()
+    end
+    return item.value
   end,
+  suffix = " ",
   on_click = function()
     require("lazy").update()
+  end,
+})
+
+vim.api.nvim_create_autocmd("User", {
+  group = vim.api.nvim_create_augroup("nougat.nut.integration.lazy", { clear = true }),
+  pattern = { "LazyCheck", "LazyUpdate" },
+  callback = function()
+    lazy.value = require("lazy.status").updates()
   end,
 })
 ```
