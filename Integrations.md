@@ -4,6 +4,15 @@ _ℹ️ These integrations might not be optimized for performance._
 
 ```lua
 local lazy = Item({
+  init = function(item)
+    vim.api.nvim_create_autocmd("User", {
+      group = vim.api.nvim_create_augroup("nougat.nut.integration.lazy", { clear = true }),
+      pattern = { "LazyCheck", "LazyUpdate" },
+      callback = function()
+        item.value = require("lazy.status").updates()
+      end,
+    })
+  end,
   hidden = function(item)
     return item.value == false
   end,
@@ -17,14 +26,6 @@ local lazy = Item({
   suffix = " ",
   on_click = function()
     require("lazy").update()
-  end,
-})
-
-vim.api.nvim_create_autocmd("User", {
-  group = vim.api.nvim_create_augroup("nougat.nut.integration.lazy", { clear = true }),
-  pattern = { "LazyCheck", "LazyUpdate" },
-  callback = function()
-    lazy.value = require("lazy.status").updates()
   end,
 })
 ```
