@@ -1,5 +1,22 @@
 _ℹ️ These integrations might not be optimized for performance._
 
+## [copilot.lua](https://github.com/zbirenbaum/copilot.lua)
+
+```lua
+local copilot = Item({
+  init = function(item)
+    require("copilot.api").register_status_notification_handler(function(data)
+      item.value = data.status
+      require("nougat.bar.util").refresh_statusline()
+    end)
+  end,
+  prefix = " 🤖 ",
+  content = function(item)
+    return item.value
+  end,
+})
+```
+
 ## [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```lua
