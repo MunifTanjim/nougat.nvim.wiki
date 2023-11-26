@@ -4,15 +4,16 @@ _ℹ️ These integrations might not be optimized for performance._
 
 ```lua
 local copilot = Item({
+  ctx = { value = nil },
   init = function(item)
     require("copilot.api").register_status_notification_handler(function(data)
-      item.value = data.status
+      item.ctx.value = data.status
       require("nougat.bar.util").refresh_statusline()
     end)
   end,
   prefix = " 🤖 ",
   content = function(item)
-    return item.value
+    return item.ctx.value
   end,
 })
 ```
