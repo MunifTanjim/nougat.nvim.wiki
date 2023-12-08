@@ -1,12 +1,12 @@
 ### Set Statusline
 
 ```lua
+local nougat = require("nougat")
 local Bar = require("nougat.bar")
-local u = require("nougat.bar.util")
 
 local stl = Bar("statusline")
 
-u.set_statusline(stl)
+nougat.set_statusline(stl)
 ```
 
 ### Set separate Statusline for Unfocused Windows
@@ -15,7 +15,7 @@ u.set_statusline(stl)
 local stl = Bar("statusline")
 local stl_inactive = Bar("statusline")
 
-u.set_statusline(function(ctx)
+nougat.set_statusline(function(ctx)
   return ctx.is_focused and stl or stl_inactive
 end)
 ```
@@ -30,7 +30,7 @@ for ft, stl_ft in pairs({
   fugitive = stl_fugitive,
   help = stl_help,
 }) do
-  u.set_statusline(stl_ft, { filetype = ft })
+  nougat.set_statusline(stl_ft, { filetype = ft })
 end
 ```
 
